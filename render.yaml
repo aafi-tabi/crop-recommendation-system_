@@ -1,6 +1,7 @@
 services:
   - type: web
     name: crop-recommendation-system
+    region: singapore
     runtime: python
     plan: free
     buildCommand: pip install -r requirements-render.txt
