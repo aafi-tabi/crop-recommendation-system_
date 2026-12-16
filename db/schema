@@ -1,0 +1,67 @@
+-- Generated from the SQLAlchemy models for Microsoft SQL Server.
+-- OPTIONAL: the app creates these tables itself on first start. Create the empty database first.
+CREATE DATABASE CropRecommendation;
+GO
+USE CropRecommendation;
+GO
+
+CREATE TABLE [Crops] (
+	crop_id INTEGER NOT NULL IDENTITY, 
+	name VARCHAR(100) NOT NULL, 
+	description TEXT NOT NULL, 
+	PRIMARY KEY (crop_id), 
+	UNIQUE (name)
+);
+
+CREATE TABLE [Users] (
+	user_id INTEGER NOT NULL IDENTITY, 
+	name VARCHAR(100) NOT NULL, 
+	email VARCHAR(150) NOT NULL, 
+	password_hash VARCHAR(255) NOT NULL, 
+	role VARCHAR(20) NOT NULL, 
+	PRIMARY KEY (user_id)
+);
+
+CREATE TABLE [SoilData] (
+	soil_id INTEGER NOT NULL IDENTITY, 
+	user_id INTEGER NOT NULL, 
+	n FLOAT NOT NULL, 
+	p FLOAT NOT NULL, 
+	k FLOAT NOT NULL, 
+	ph FLOAT NOT NULL, 
+	temperature FLOAT NOT NULL, 
+	humidity FLOAT NOT NULL, 
+	rainfall FLOAT NOT NULL, 
+	PRIMARY KEY (soil_id), 
+	FOREIGN KEY(user_id) REFERENCES [Users] (user_id)
+);
+
+CREATE TABLE [Recommendations] (
+	recommendation_id INTEGER NOT NULL IDENTITY, 
+	soil_id INTEGER NOT NULL, 
+	created_at DATETIME NOT NULL, 
+	PRIMARY KEY (recommendation_id), 
+	FOREIGN KEY(soil_id) REFERENCES [SoilData] (soil_id)
+);
+
+CREATE TABLE [Advice] (
+	advice_id INTEGER NOT NULL IDENTITY, 
+	recommendation_id INTEGER NOT NULL, 
+	expert_id INTEGER NOT NULL, 
+	text TEXT NOT NULL, 
+	created_at DATETIME NOT NULL, 
+	PRIMARY KEY (advice_id), 
+	FOREIGN KEY(recommendation_id) REFERENCES [Recommendations] (recommendation_id), 
+	FOREIGN KEY(expert_id) REFERENCES [Users] (user_id)
+);
+
+CREATE TABLE [RecommendationCrops] (
+	id INTEGER NOT NULL IDENTITY, 
+	recommendation_id INTEGER NOT NULL, 
+	crop_id INTEGER NOT NULL, 
+	score FLOAT NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (recommendation_id, crop_id), 
+	FOREIGN KEY(recommendation_id) REFERENCES [Recommendations] (recommendation_id), 
+	FOREIGN KEY(crop_id) REFERENCES [Crops] (crop_id)
+);
