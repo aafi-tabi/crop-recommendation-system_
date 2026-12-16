@@ -1,0 +1,10 @@
+# Render deployment dependencies. PostgreSQL replaces local SQL Server there.
+fastapi
+uvicorn
+sqlalchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+scikit-learn==1.9.1
+pandas
+joblib
+bcrypt
+PyJWT

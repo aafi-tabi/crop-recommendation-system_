@@ -1,0 +1,11 @@
+# Local development (SQL Server) and hosted PostgreSQL support.
+fastapi
+uvicorn
+sqlalchemy>=2.0,<3
+pyodbc
+psycopg[binary]>=3.2,<4
+scikit-learn==1.9.1
+pandas
+joblib
+bcrypt
+PyJWT
